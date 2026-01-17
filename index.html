@@ -1,0 +1,274 @@
+"use client";
+
+import { useState } from "react";
+import { Shield, Zap, TrendingUp, Check, ChevronRight } from "lucide-react";
+import LeadGenModal from "../components/LeadGenModal";
+import AIChatbot from "../components/AIChatbot";
+
+export default function LandingPage() {
+  const [showLeadForm, setShowLeadForm] = useState(false);
+
+  const features = [
+    {
+      icon: <Zap className="w-8 h-8" />,
+      title: "Stripe & QuickBooks Integration",
+      description:
+        "Seamlessly connect with your existing financial infrastructure for real-time auditing",
+    },
+    {
+      icon: <Shield className="w-8 h-8" />,
+      title: "Advanced Fraud Detection",
+      description:
+        "AI-powered algorithms detect anomalies and protect your revenue 24/7",
+    },
+    {
+      icon: <TrendingUp className="w-8 h-8" />,
+      title: "Revenue Recovery",
+      description:
+        "Automatically identify and recover lost revenue from billing errors and discrepancies",
+    },
+  ];
+
+  const benefits = [
+    "99.9% accuracy in fraud detection",
+    "Average 23% increase in recovered revenue",
+    "Real-time monitoring & alerts",
+    "Enterprise-grade security",
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#0A0A0F]">
+      {/* Header */}
+      <header className="sticky top-0 z-40 bg-[#0A0A0F]/80 backdrop-blur-xl border-b border-white/5">
+        <div className="max-w-7xl mx-auto px-6 py-5">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-[#9333EA] to-[#D4AF37] rounded-lg flex items-center justify-center">
+                <Shield className="w-6 h-6 text-white" />
+              </div>
+              <span className="font-extrabold text-xl text-white/95">
+                International AI Financial Auditor
+              </span>
+            </div>
+            <nav className="hidden md:flex items-center space-x-8">
+              <a
+                href="#features"
+                className="text-white/70 hover:text-white/95 transition-colors text-sm font-medium"
+              >
+                Features
+              </a>
+              <a
+                href="/dashboard"
+                className="text-white/70 hover:text-white/95 transition-colors text-sm font-medium"
+              >
+                Dashboard
+              </a>
+              <button
+                onClick={() => setShowLeadForm(true)}
+                className="bg-gradient-to-r from-[#9333EA] to-[#7C3AED] hover:from-[#7C3AED] hover:to-[#6D28D9] text-white font-semibold text-sm px-6 py-2.5 rounded-lg transition-all duration-200 transform hover:scale-105"
+              >
+                Get Started
+              </button>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="relative pt-24 pb-32 px-6 overflow-hidden">
+        {/* Background gradient effects */}
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#9333EA]/20 rounded-full blur-3xl"></div>
+        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-[#D4AF37]/10 rounded-full blur-3xl"></div>
+
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="text-center max-w-4xl mx-auto mb-16">
+            <div className="inline-block mb-6">
+              <span className="bg-gradient-to-r from-[#9333EA] to-[#D4AF37] text-transparent bg-clip-text font-bold text-sm tracking-wide uppercase">
+                Enterprise AI Financial Auditing
+              </span>
+            </div>
+
+            <h1 className="font-extrabold text-white/95 leading-tight mb-6">
+              <span className="text-[clamp(2.5rem,6vw,5rem)]">
+                Autonomous Audit{" "}
+                <span className="relative inline-block">
+                  24/7
+                  <svg
+                    className="absolute left-0 w-full h-[12px]"
+                    style={{ bottom: "-8px" }}
+                    viewBox="0 0 100 10"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <rect
+                      x="0"
+                      y="0"
+                      width="100"
+                      height="10"
+                      fill="#D4AF37"
+                      rx="5"
+                    />
+                  </svg>
+                </span>
+              </span>
+            </h1>
+
+            <p className="text-xl text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed">
+              AI-powered financial auditing that never sleeps. Detect fraud,
+              recover revenue, and protect your business with enterprise-grade
+              intelligence.
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+              <button
+                onClick={() => setShowLeadForm(true)}
+                className="group bg-gradient-to-r from-[#9333EA] to-[#7C3AED] hover:from-[#7C3AED] hover:to-[#6D28D9] text-white font-bold text-lg px-10 py-4 rounded-xl transition-all duration-200 transform hover:scale-105 shadow-lg shadow-[#9333EA]/25 flex items-center"
+              >
+                Get Started Free
+                <ChevronRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+              </button>
+              <a
+                href="/dashboard"
+                className="text-white/70 hover:text-white/95 font-semibold text-lg px-10 py-4 rounded-xl border-2 border-white/10 hover:border-white/20 transition-all duration-200"
+              >
+                View Demo Dashboard
+              </a>
+            </div>
+
+            {/* Benefits */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
+              {benefits.map((benefit, index) => (
+                <div
+                  key={index}
+                  className="flex items-center justify-center space-x-2 text-white/70"
+                >
+                  <Check size={16} className="text-[#D4AF37] flex-shrink-0" />
+                  <span className="text-sm font-medium">{benefit}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Dashboard Preview */}
+          <div className="relative max-w-5xl mx-auto">
+            <div className="absolute -inset-4 bg-gradient-to-r from-[#9333EA]/20 to-[#D4AF37]/20 rounded-3xl blur-2xl"></div>
+            <div className="relative bg-[#1A1A24] border border-white/10 rounded-2xl p-8 shadow-2xl">
+              <div className="grid md:grid-cols-3 gap-6">
+                <div className="bg-[#0A0A0F] border border-[#9333EA]/20 rounded-xl p-6">
+                  <div className="text-[#9333EA] text-sm font-semibold mb-2 uppercase tracking-wide">
+                    Revenue Recovered
+                  </div>
+                  <div className="text-4xl font-extrabold text-white/95 mb-1">
+                    $2.4M
+                  </div>
+                  <div className="text-[#D4AF37] text-sm font-medium">
+                    +18% this month
+                  </div>
+                </div>
+                <div className="bg-[#0A0A0F] border border-[#D4AF37]/20 rounded-xl p-6">
+                  <div className="text-[#D4AF37] text-sm font-semibold mb-2 uppercase tracking-wide">
+                    Fraud Blocked
+                  </div>
+                  <div className="text-4xl font-extrabold text-white/95 mb-1">
+                    847
+                  </div>
+                  <div className="text-[#9333EA] text-sm font-medium">
+                    128 this week
+                  </div>
+                </div>
+                <div className="bg-[#0A0A0F] border border-white/10 rounded-xl p-6">
+                  <div className="text-white/60 text-sm font-semibold mb-2 uppercase tracking-wide">
+                    Investment ROI
+                  </div>
+                  <div className="text-4xl font-extrabold text-white/95 mb-1">
+                    340%
+                  </div>
+                  <div className="text-[#D4AF37] text-sm font-medium">
+                    Industry leading
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section id="features" className="py-24 px-6 bg-[#0F0F14]">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="font-extrabold text-white/95 text-[clamp(2rem,4vw,3.5rem)] mb-4">
+              Powered by Advanced AI
+            </h2>
+            <p className="text-xl text-white/60 max-w-2xl mx-auto">
+              Enterprise-grade features designed for financial institutions and
+              large corporations
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {features.map((feature, index) => (
+              <div
+                key={index}
+                className="group relative bg-[#1A1A24] border border-white/10 hover:border-[#9333EA]/50 rounded-2xl p-8 transition-all duration-300 hover:transform hover:-translate-y-2"
+              >
+                <div className="absolute inset-0 bg-gradient-to-br from-[#9333EA]/5 to-transparent opacity-0 group-hover:opacity-100 rounded-2xl transition-opacity"></div>
+                <div className="relative">
+                  <div className="w-16 h-16 bg-gradient-to-br from-[#9333EA]/20 to-[#D4AF37]/20 rounded-xl flex items-center justify-center mb-6 text-[#D4AF37] group-hover:scale-110 transition-transform">
+                    {feature.icon}
+                  </div>
+                  <h3 className="font-bold text-xl text-white/95 mb-3">
+                    {feature.title}
+                  </h3>
+                  <p className="text-white/60 leading-relaxed">
+                    {feature.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-32 px-6 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#9333EA]/10 to-[#D4AF37]/10"></div>
+        <div className="max-w-4xl mx-auto text-center relative z-10">
+          <h2 className="font-extrabold text-white/95 text-[clamp(2rem,5vw,4rem)] mb-6 leading-tight">
+            Start Your Free Trial Today
+          </h2>
+          <p className="text-xl text-white/60 mb-10 max-w-2xl mx-auto">
+            Join leading enterprises in protecting and optimizing their
+            financial operations
+          </p>
+          <button
+            onClick={() => setShowLeadForm(true)}
+            className="bg-gradient-to-r from-[#D4AF37] to-[#B8941F] hover:from-[#B8941F] hover:to-[#9D7C1A] text-[#0A0A0F] font-bold text-lg px-12 py-5 rounded-xl transition-all duration-200 transform hover:scale-105 shadow-2xl shadow-[#D4AF37]/30"
+          >
+            Get Started Now
+          </button>
+          <div className="mt-8 flex items-center justify-center space-x-2 text-white/50">
+            <Check size={18} className="text-[#D4AF37]" />
+            <span className="text-sm font-medium">No credit card required</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-white/5 py-8 px-6">
+        <div className="max-w-7xl mx-auto text-center text-white/40 text-sm">
+          <p>
+            &copy; 2026 International AI Financial Auditor. All rights reserved.
+          </p>
+        </div>
+      </footer>
+
+      {/* Lead Gen Modal */}
+      {showLeadForm && <LeadGenModal onClose={() => setShowLeadForm(false)} />}
+
+      {/* AI Chatbot */}
+      <AIChatbot />
+    </div>
+  );
+}
+        
